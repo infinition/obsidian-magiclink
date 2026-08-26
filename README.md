@@ -1,4 +1,6 @@
-<img width="384" height="384" alt="image-removebg-preview (12)" src="https://github.com/user-attachments/assets/a6e9610c-7b92-4713-99f1-e2707f596ec8" />
+<p align="center">
+  <img src=".github/obsidian-magiclink.png" alt="obsidian-magiclink icon" width="384" height="384" />
+</p>
 
 # MagicLink for Obsidian
 
