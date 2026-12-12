@@ -157,13 +157,8 @@ export default class MagicLinkPlugin extends Plugin {
     }
 
     updateButtonState(btn: HTMLElement) {
-        if (this.settings.enabled) {
-            btn.style.opacity = '1';
-            btn.style.color = 'var(--interactive-accent)';
-        } else {
-            btn.style.opacity = '0.4';
-            btn.style.color = 'var(--text-muted)';
-        }
+        btn.toggleClass('magiclink-btn-enabled', this.settings.enabled);
+        btn.toggleClass('magiclink-btn-disabled', !this.settings.enabled);
     }
 
     updateExcludedWords() {
@@ -367,9 +362,9 @@ export default class MagicLinkPlugin extends Plugin {
                 break;
         }
 
-        if (color) el.style.color = color;
-        if (bold) el.style.fontWeight = 'bold';
-        if (italic) el.style.fontStyle = 'italic';
+        if (color) el.setCssProps({ color });
+        if (bold) el.addClass('magiclink-bold');
+        if (italic) el.addClass('magiclink-italic');
     }
 
     escapeRegex(str: string): string {
@@ -645,8 +640,6 @@ class MagicLinkSettingTab extends PluginSettingTab {
         const { containerEl } = this;
         containerEl.empty();
 
-        containerEl.createEl('h1', { text: 'MagicLink Settings' });
-
         new Setting(containerEl)
             .setName('Enable MagicLink')
             .setDesc('Toggle the entire plugin functionality on or off.')
@@ -662,29 +655,29 @@ class MagicLinkSettingTab extends PluginSettingTab {
                 }
             }));
 
-        containerEl.createEl('h2', { text: 'Detection' });
-        new Setting(containerEl).setName('Detect Notes').addToggle(t => t.setValue(this.plugin.settings.detectNotes).onChange(async v => { this.plugin.settings.detectNotes = v; await this.plugin.saveSettings(); }));
-        new Setting(containerEl).setName('Detect Headings').addToggle(t => t.setValue(this.plugin.settings.detectHeadings).onChange(async v => { this.plugin.settings.detectHeadings = v; await this.plugin.saveSettings(); await this.plugin.buildAllIndexes(); }));
-        new Setting(containerEl).setName('Detect Tags').addToggle(t => t.setValue(this.plugin.settings.detectTags).onChange(async v => { this.plugin.settings.detectTags = v; await this.plugin.saveSettings(); await this.plugin.buildAllIndexes(); }));
-        new Setting(containerEl).setName('Detect Properties').addToggle(t => t.setValue(this.plugin.settings.detectProperties).onChange(async v => { this.plugin.settings.detectProperties = v; await this.plugin.saveSettings(); await this.plugin.buildAllIndexes(); }));
+        new Setting(containerEl).setName('Detection').setHeading();
+        new Setting(containerEl).setName('Detect notes').addToggle(t => t.setValue(this.plugin.settings.detectNotes).onChange(async v => { this.plugin.settings.detectNotes = v; await this.plugin.saveSettings(); }));
+        new Setting(containerEl).setName('Detect headings').addToggle(t => t.setValue(this.plugin.settings.detectHeadings).onChange(async v => { this.plugin.settings.detectHeadings = v; await this.plugin.saveSettings(); await this.plugin.buildAllIndexes(); }));
+        new Setting(containerEl).setName('Detect tags').addToggle(t => t.setValue(this.plugin.settings.detectTags).onChange(async v => { this.plugin.settings.detectTags = v; await this.plugin.saveSettings(); await this.plugin.buildAllIndexes(); }));
+        new Setting(containerEl).setName('Detect properties').addToggle(t => t.setValue(this.plugin.settings.detectProperties).onChange(async v => { this.plugin.settings.detectProperties = v; await this.plugin.saveSettings(); await this.plugin.buildAllIndexes(); }));
 
-        containerEl.createEl('h2', { text: 'Phrase Detection' });
+        new Setting(containerEl).setName('Phrase detection').setHeading();
         new Setting(containerEl).setName('Max phrase words').addSlider(s => s.setLimits(1, 10, 1).setValue(this.plugin.settings.maxPhraseWords).setDynamicTooltip().onChange(async v => { this.plugin.settings.maxPhraseWords = v; await this.plugin.saveSettings(); }));
 
-        containerEl.createEl('h2', { text: 'Styles' });
+        new Setting(containerEl).setName('Styles').setHeading();
 
         this.addStyleSetting(containerEl, 'Notes', 'note');
         this.addStyleSetting(containerEl, 'Headings', 'heading');
         this.addStyleSetting(containerEl, 'Tags', 'tag');
         this.addStyleSetting(containerEl, 'Properties', 'property');
 
-        containerEl.createEl('h2', { text: 'Behavior' });
+        new Setting(containerEl).setName('Behavior').setHeading();
         new Setting(containerEl).setName('Hover delay (ms)').addText(t => t.setValue(String(this.plugin.settings.hoverDelayMs)).onChange(async v => { this.plugin.settings.hoverDelayMs = parseInt(v) || 250; await this.plugin.saveSettings(); }));
         new Setting(containerEl).setName('Min word length').addText(t => t.setValue(String(this.plugin.settings.minWordLength)).onChange(async v => { this.plugin.settings.minWordLength = parseInt(v) || 3; await this.plugin.saveSettings(); }));
         new Setting(containerEl).setName('Max results').addText(t => t.setValue(String(this.plugin.settings.maxResults)).onChange(async v => { this.plugin.settings.maxResults = parseInt(v) || 10; await this.plugin.saveSettings(); }));
         new Setting(containerEl).setName('Show insert buttons').addToggle(t => t.setValue(this.plugin.settings.showInsertButtons).onChange(async v => { this.plugin.settings.showInsertButtons = v; await this.plugin.saveSettings(); }));
 
-        containerEl.createEl('h2', { text: 'Exclusions' });
+        new Setting(containerEl).setName('Exclusions').setHeading();
         new Setting(containerEl).setName('Excluded words').addTextArea(t => t.setValue(this.plugin.settings.excludedWords).onChange(async v => { this.plugin.settings.excludedWords = v; this.plugin.updateExcludedWords(); await this.plugin.saveSettings(); }));
     }
 

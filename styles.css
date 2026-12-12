@@ -136,3 +136,21 @@
     background: var(--background-modifier-border);
     border-radius: 3px;
 }
+
+.magiclink-btn-enabled {
+    opacity: 1;
+    color: var(--interactive-accent);
+}
+
+.magiclink-btn-disabled {
+    opacity: 0.4;
+    color: var(--text-muted);
+}
+
+.magiclink-bold {
+    font-weight: bold;
+}
+
+.magiclink-italic {
+    font-style: italic;
+}
