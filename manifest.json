@@ -1,9 +1,9 @@
 {
     "id": "magiclink",
     "name": "MagicLink",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "minAppVersion": "0.15.0",
-    "description": "Hover-first plugin to quickly navigate to notes or headings and insert links.",
+    "description": "Navigate to notes or headings and insert links via hover popups.",
     "author": "Fabien Polly (Infinition)",
     "authorUrl": "https://github.com/infinition",
     "isDesktopOnly": false
